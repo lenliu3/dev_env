@@ -66,6 +66,7 @@ need npm          recommended   # markdown-preview build
 need unzip        recommended   # mason
 need curl         recommended   # mason
 need java         recommended   # jdtls LSP server
+need jq           recommended   # tmux save hook: claude session ids
 
 if [ ${#MISSING_REQUIRED[@]} -gt 0 ]; then
   echo "ERROR: missing required dependencies:"

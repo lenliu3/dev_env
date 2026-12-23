@@ -33,6 +33,7 @@ diff` shows your actual config drift.
 - `make` + C compiler — `telescope-fzf-native` builds a C extension
 - `npm` — `markdown-preview.nvim` post-install
 - `unzip`, `curl` — mason fetches LSP servers
+- `jq` — the tmux save hook reads Claude Code's session list
 - JDK 17+ — `jdtls` Java LSP
 - A [Nerd Font](https://www.nerdfonts.com/font-downloads) for `nvim-web-devicons` glyphs
 
@@ -74,14 +75,29 @@ running when it loads.
 replayed:
 
 - Claude Code panes come back as `claude --resume <id>` for the conversation
-  that pane was running, read from `~/.claude/sessions/<pid>.json`. That
-  follows `/clear` and in-app `/resume`, and it keeps several Claude panes in
-  one directory apart. Each replays from Claude's own directory (its worktree,
-  if it entered one). Launch flags are not kept. A pane whose session can't
-  be resolved (no prompt yet, or the registry format changed) is restored only
-  if it was launched as plain `claude` or `claude --resume <id>` (optionally
-  with `--fork-session`). That registry
-  file is undocumented Claude Code internals.
+  that pane was running, read from `claude agents --json`, the command Claude
+  Code supports for reading session state from a script (the hook parses it
+  with `jq`). That follows `/clear` and in-app `/resume`, and it keeps several
+  Claude panes in one directory apart. Each replays from Claude's own
+  directory (its worktree, if it entered one). Launch flags are not kept. A
+  pane whose session can't be resolved (no prompt yet, so no transcript under
+  `~/.claude/projects/`, or the session list could not be read) is restored
+  only if it was launched as plain `claude` or `claude --resume <id>`
+  (optionally with `--fork-session`). When the list can't be read, the hook
+  says so in a tmux message.
+- Codex panes come back as `codex resume <id>`, also without launch flags and
+  from Codex's own directory, once Codex shows the session id in the terminal
+  title: run `/title` in Codex and tick `thread-id`, or add `"thread-id"` to
+  `tui.terminal_title` in `~/.codex/config.toml`. A Codex already running
+  picks it up from `/title` or a restart. The pane title follows `/new` and
+  in-app `/resume`. Codex shortens the id there, so the hook completes it from
+  the name of the session's file under `~/.codex/sessions/`; the shortening
+  and that file name are how Codex behaves today, not documented interfaces.
+  A pane whose title doesn't name exactly one session, or with no prompt yet,
+  is restored only if it was launched as plain `codex` or `codex resume <id>`.
+  A pane counts as Codex when its own process, or a direct child of its shell,
+  is named `codex`. Resumed from another directory than the one the session
+  ran in, Codex asks which to use.
 - vi, vim, nvim or view launched with a non-flag argument (typically a path)
   is replayed from the directory of the process the pane started (normally
   the shell), so `nvim docs/foo` launched from a project root is replayed from
