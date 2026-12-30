@@ -86,7 +86,7 @@ if [ ${#MISSING_RECOMMENDED[@]} -gt 0 ]; then
   echo
 fi
 
-echo "note: install a Nerd Font for nvim-web-devicons glyphs"
+echo "note: use a Nerd Font in your terminal for nvim-web-devicons and tmux status bar glyphs"
 echo "      https://www.nerdfonts.com/font-downloads"
 echo
 

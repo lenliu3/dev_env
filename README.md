@@ -17,7 +17,9 @@ git clone https://github.com/lenliu3/dev_env ~/Documents/dev_env
 3. Bootstraps TPM and installs tmux plugins
 
 On a machine where tmux is already running, load newly installed plugins with
-`tmux source ~/.tmux.conf`.
+`tmux source ~/.tmux.conf`. After pulling a change that adds a tmux plugin,
+install it with `prefix + I` (or re-run `install.sh`); until the theme plugin
+is installed the status bar shows bare, run-together tab labels.
 
 Any existing files are backed up with a `.bak-<timestamp>` suffix. Edits in
 either location write through to the repo, so `cd ~/Documents/dev_env && git
@@ -25,7 +27,7 @@ diff` shows your actual config drift.
 
 ### Dependencies
 
-**Required:** `nvim` (≥ 0.10), `git`, `tmux`
+**Required:** `nvim` (≥ 0.10), `git`, `tmux` (≥ 3.2)
 
 **Recommended:**
 - `ripgrep` (`rg`) — telescope live-grep
@@ -35,7 +37,9 @@ diff` shows your actual config drift.
 - `unzip`, `curl` — mason fetches LSP servers
 - `jq` — the tmux save hook reads Claude Code's session list
 - JDK 17+ — `jdtls` Java LSP
-- A [Nerd Font](https://www.nerdfonts.com/font-downloads) for `nvim-web-devicons` glyphs
+- A [Nerd Font](https://www.nerdfonts.com/font-downloads) (3.0 or later), set
+  as the terminal's font, for `nvim-web-devicons` glyphs and the icons and
+  separators in the tmux status bar
 
 Clipboard works without a helper tool on a headless remote host: tmux sets
 `set-clipboard on` and ships the copy to your terminal over OSC 52. When a local
